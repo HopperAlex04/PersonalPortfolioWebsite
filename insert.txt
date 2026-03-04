@@ -1,7 +1,0 @@
-"All problems have their solutions, even the big ones."
-
-I’m motivated by difficult problems and the process of working through them methodically. I’m especially interested in learning dynamics, instability, and the structural tradeoffs inside complex systems.
-
-I tend to approach work by building from first principles, observing carefully, and iterating until the behavior makes sense. I value technical depth, clean experimentation, and understanding over surface-level results.
-
-On the technical side, I focus on implementing systems, diagnosing unexpected behaviors, and building tools to analyze and understand complex processes. I strive to uncover hidden patterns, identify failure modes, and design experiments that reveal actionable insights across a variety of technical domains.
