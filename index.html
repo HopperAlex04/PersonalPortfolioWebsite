@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Alexander Hopper</title>
+        <link rel="stylesheet" href="indexStyle.css">
+    </head>
+    <body>
+        <div class="row">
+            <div class="column column-left">
+                <h1>Alexander Hopper</h1>
+                <button type="button" class="nav-button-header" id="about-me-btn">About Me</button>
+                <p>Aspiring Software Engineer and Computer Scientist</p>
+                <details class="dropdown" open>
+                    <summary class="dropdown-header">My Projects</summary>
+                    <ul class="project-list">
+                        <li data-project="interpreted-lang">Interpreted Programming Language</li>
+                        <li data-project="game-agents">Automated Game-Playing Agents</li>
+                        <li data-project="os-labs">Operating Systems Labs</li>
+                        <li data-project="y86-sim">Y86 Processor Simulator</li>
+                        <li data-project="ds-labs">Data Structures Labs</li>
+                    </ul>
+                </details>
+                <button type="button" class="nav-button-header" id="education-btn">Education</button>
+                <details class="dropdown">
+                    <summary class="dropdown-header">Contact Me</summary>
+                    <p>Email: <a href="mailto:hopperalex04@gmail.com">hopperalex04@gmail.com</a></p>
+                    <p>Phone: <a href="tel:3369320055">+1 (336) 932-0055</a></p>
+                    <p>LinkedIn: <a href="https://www.linkedin.com/in/alexander-hopper-416a4234b">www.linkedin.com/in/alexander-hopper-416a4234b</a></p>
+                    <p>GitHub: <a href="https://github.com/HopperAlex04">https://github.com/HopperAlex04</a></p>
+                </details>
+                
+            </div>
+            <div class="column column-right">
+                <div id="project-detail" class="project-detail">
+                    <p class="project-detail-placeholder">Click a project above to see its description.</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const projectContent = {
+                'interpreted-lang': {
+                    title: 'Interpreted Programming Language',
+                    description: 'A custom interpreted programming language built from scratch. Supports variables, control flow, functions, and a REPL.'
+                },
+                'game-agents': {
+                    title: 'Automated Game-Playing Agents',
+                    description: 'AI agents that learn to play games through reinforcement learning and heuristic search techniques.',
+                    html: '<h3>PPO vs DQN in Adversarial Partially Observable Environment</h3>' +
+                        '<h4>Core Question</h4><p>How do value-based and policy-gradient methods behave under adversarial dynamics and partial observability?</p>' +
+                        '<h4>Key Observations</h4><ul><li>PPO exhibited stable convergence but required more samples.</li><li>DQN showed increasing Q-value divergence over time.</li><li>Double DQN reduced but did not eliminate instability under adversarial pressure.</li></ul>' +
+                        '<h4>What I Built</h4><p>From-scratch implementations (Using PyTorch).</p><ul><li>Reproducible training harness with seeded experiments.</li><li>Custom logging + visualization system for reward and Q-dynamics.</li></ul>' +
+                        '<h4>Why It Matters</h4><p>Demonstrates understanding of:</p><ul><li>bootstrapping instability</li><li>overestimation bias</li><li>policy vs value method tradeoffs</li><li>debugging non-convex optimization under uncertainty</li></ul>'
+                },
+                'os-labs': {
+                    title: 'Operating Systems Labs',
+                    description: 'Hands-on OS concepts: process scheduling, memory management, file systems, and synchronization.'
+                },
+                'y86-sim': {
+                    title: 'Y86 Processor Simulator',
+                    description: 'Cycle-accurate simulator for the Y86 instruction set architecture, including pipelining and hazard handling.'
+                },
+                'ds-labs': {
+                    title: 'Data Structures Labs',
+                    description: 'Implementations and experiments with trees, graphs, hash tables, and classic algorithms.'
+                }
+            };
+
+            const detailEl = document.getElementById('project-detail');
+            const aboutMeBtn = document.getElementById('about-me-btn');
+            const educationBtn = document.getElementById('education-btn');
+
+            function clearNavSelection() {
+                document.querySelectorAll('.project-list li').forEach(el => el.classList.remove('selected'));
+                aboutMeBtn.classList.remove('selected');
+                educationBtn.classList.remove('selected');
+            }
+
+            aboutMeBtn.addEventListener('click', () => {
+                clearNavSelection();
+                aboutMeBtn.classList.add('selected');
+                detailEl.innerHTML = '<blockquote class="about-quote">"All problems have their solutions, even the big ones."</blockquote>' +
+                    '<p>I\'m motivated by difficult problems and the process of working through them methodically. I\'m especially interested in learning dynamics, instability, and the structural tradeoffs inside complex systems.</p>' +
+                    '<p>I tend to approach work by building from first principles, observing carefully, and iterating until the behavior makes sense. I value technical depth, clean experimentation, and understanding over surface-level results.</p>' +
+                    '<p>On the technical side, I focus on implementing systems, diagnosing unexpected behaviors, and building tools to analyze and understand complex processes. I strive to uncover hidden patterns, identify failure modes, and design experiments that reveal actionable insights across a variety of technical domains.</p>';
+            });
+
+            educationBtn.addEventListener('click', () => {
+                clearNavSelection();
+                educationBtn.classList.add('selected');
+                detailEl.innerHTML = '<p class="project-detail-placeholder">Education content goes here.</p>';
+            });
+
+            document.querySelectorAll('.project-list li').forEach(li => {
+                li.addEventListener('click', () => {
+                    clearNavSelection();
+                    li.classList.add('selected');
+                    const key = li.getAttribute('data-project');
+                    const content = projectContent[key];
+                    detailEl.innerHTML = content.html || ('<h3>' + content.title + '</h3><p>' + content.description + '</p>');
+                });
+            });
+        </script>
+    </body>
+</html>

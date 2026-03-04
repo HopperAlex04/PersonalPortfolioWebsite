@@ -1,0 +1,208 @@
+/* Reset and viewport */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e0e0e0;
+  background: #1a1a1a;
+}
+
+a {
+  color: #6b9bd1;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Row: flex, viewport height */
+.row {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left column: scrollable sidebar */
+.column-left {
+  width: 40%;
+  min-width: 320px;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  box-sizing: border-box;
+  background: #1a1a1a;
+}
+
+.column-left h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.column-left h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #c0c0c0;
+}
+
+/* Dropdown (collapsible) sections */
+.column-left .dropdown {
+  margin-top: 1rem;
+}
+
+.column-left .dropdown-header {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: #c0c0c0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.column-left .dropdown-header::-webkit-details-marker {
+  display: none;
+}
+
+.column-left .dropdown-header::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 0.25rem;
+  transition: transform 0.2s;
+}
+
+.column-left .dropdown[open] .dropdown-header::before {
+  transform: rotate(-135deg);
+}
+
+.column-left .dropdown-header:hover {
+  color: #6b9bd1;
+}
+
+/* About Me (and similar) header-style button */
+.column-left .nav-button-header {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #c0c0c0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  display: block;
+}
+
+.column-left .nav-button-header:hover {
+  color: #6b9bd1;
+}
+
+.column-left .nav-button-header.selected {
+  color: #6b9bd1;
+}
+
+.column-left p {
+  margin: 0.25rem 0 1rem 0;
+}
+
+/* Right column: full-height content area */
+.column-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  background: #242424;
+}
+
+/* Full-column content slot: fills entire second column for future demos/iframes */
+#project-detail.project-detail {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem 2rem;
+  background: #242424;
+  border-left: 1px solid #333;
+  border-radius: 0;
+}
+
+.project-detail h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  color: #e0e0e0;
+}
+
+.project-detail h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  color: #c0c0c0;
+}
+
+.project-detail ul {
+  margin: 0.25rem 0 0.75rem 1.25rem;
+  padding: 0;
+}
+
+.project-detail p {
+  margin: 0;
+  color: #b0b0b0;
+}
+
+.project-detail-placeholder {
+  color: #888;
+  font-style: italic;
+}
+
+.project-detail .about-quote {
+  margin: 0 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid #6b9bd1;
+  color: #c0c0c0;
+  font-style: italic;
+}
+
+.project-detail .about-quote + p,
+.project-detail p + p {
+  margin-top: 0.75rem;
+}
+
+/* Project list: clickable items with hover and selected state */
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.project-list li {
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.project-list li:hover {
+  background: #2a2a2a;
+  color: #6b9bd1;
+}
+
+.project-list li.selected {
+  background: #2a2a2a;
+  border-left-color: #6b9bd1;
+  color: #6b9bd1;
+}
